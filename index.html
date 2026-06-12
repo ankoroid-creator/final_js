@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EchoChamber | Симулятор культурного пузыря</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Экран выбора интересов -->
+    <div id="onboarding" class="onboarding-overlay">
+        <div class="onboarding-card">
+            <h1>Добро пожаловать в EchoChamber</h1>
+            <p>Выберите отправную точку ваших вкусов, чтобы мы могли подобрать для вас идеальную культурную ленту.</p>
+            <div class="interests-grid">
+                <button class="interest-btn" onclick="startSimulation(-30)">🏒 Классика, традиции и бумага</button>
+                <button class="interest-btn" onclick="startSimulation(0)">⚖️ Сбалансированный взгляд</button>
+                <button class="interest-btn" onclick="startSimulation(30)">🎭 Авангард, аналитика и цифра</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="event-banner" id="eventBanner">✨ Событие дня: Крупный культурный скандал изменил алгоритмы выдачи</div>
+
+    <div class="app-container">
+        <!-- Левая панель: Статистика -->
+        <aside class="sidebar">
+            <h2 class="logo">EchoChamber</h2>
+            
+            <div class="stat-box">
+                <span class="stat-label">Уровень изоляции</span>
+                <div class="stat-value" id="bubbleLevel">0%</div>
+                <div class="progress-bar"><div class="progress-fill" id="bubbleBar"></div></div>
+            </div>
+            
+            <div class="stat-box">
+                <span class="stat-label">Ваш культурный код</span>
+                <div class="stat-value" id="userScore">Нейтральный</div>
+                <div class="progress-bar"><div class="progress-fill" id="scoreBar"></div></div>
+            </div>
+            
+            <div class="stat-box">
+                <span class="stat-label">Материалов изучено</span>
+                <div class="stat-value" id="readCount">0</div>
+            </div>
+
+            <div class="algo-toggle">
+                <label class="switch">
+                    <input type="checkbox" id="algoToggle">
+                    <span class="slider round"></span>
+                </label>
+                <span class="toggle-text">Режим разработчика (Показать метрики)</span>
+            </div>
+        </aside>
+
+        <!-- Центральная панель: Лента -->
+        <main class="main-feed" id="feed">
+            <!-- Карточка генерируется через JS -->
+        </main>
+
+        <!-- Правая панель: Управление -->
+        <aside class="controls">
+            <h3>Управление симуляцией</h3>
+            <button class="control-btn primary" onclick="popBubble()">💥 Лопнуть пузырь</button>
+            <button class="control-btn" onclick="triggerRandomEvent()">🎲 Случайное событие</button>
+            <button class="control-btn" onclick="showComparison()">👥 Сравнить с двойником</button>
+            <button class="control-btn danger" onclick="resetSim()">↺ Начать заново</button>
+            
+            <div class="info-box">
+                <h4>Как это работает?</h4>
+                <p>Каждый ваш лайк или дизлайк сдвигает ваш «культурный код». Алгоритм замечает это и начинает показывать всё более поляризованный контент о хоккее, театре и книгах, отсеивая альтернативные мнения.</p>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Модальное окно сравнения -->
+    <div class="modal-overlay" id="compModal">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <h3>👥 Сравнение с вашим цифровым двойником</h3>
+            <p>Ваш двойник начал с тех же интересов, но поставил <b>дизлайк</b> на самую первую новость.</p>
+            <div class="comparison-grid">
+                <div class="comp-card user">
+                    <b>Ваша лента</b>
+                    <span id="compUserFeed">Загрузка...</span>
+                </div>
+                <div class="comp-card twin">
+                    <b>Лента двойника</b>
+                    <span id="compTwinFeed">Загрузка...</span>
+                </div>
+            </div>
+            <button class="control-btn primary" style="margin-top: 20px;" onclick="closeModal()">Закрыть</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
